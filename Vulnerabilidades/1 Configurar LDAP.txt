@@ -1,0 +1,124 @@
+Configuração Básica do LDAP SERVIDOR
+
+1. Instalação dos Pacotes
+
+Execute o comando para instalar o servidor LDAP e utilitários:
+bash
+
+    ~$ sudo apt -y install slapd ldap-utils
+
+2. Definir Senha do Administrador
+
+Durante a instalação, defina a senha do administrador LDAP, exemplo:
+
+senhaadm
+
+3. Configurar o LDAP:
+
+Configurar o servidor LDAP posteriormente:
+
+    ~$ sudo dpkg-reconfigure slapd
+
+Marcar as opções padrões se não souber qual deseja, definir ou redefinir a senha. 
+
+4. Popular o LDAP com Dados
+
+a) Criar Arquivo de Dados (.ldif):
+Crie um arquivo chamado add_content.ldif com a estrutura desejada:
+bash
+
+    ~$ nano add_content.ldif
+
+(Edite o arquivo conforme o modelo "Popular LDAP" no anexo 1.1).
+
+b) Importar Dados para o LDAP:
+Execute o comando abaixo para adicionar o conteúdo ao LDAP:
+bash
+
+    ~$ ldapadd -x -D cn=admin,dc=lab,dc=local -W -f add_content.ldif
+
+    Digite a senha senhaadm quando solicitado.
+
+5. Mudar senha do usuário John (adicionado no arquivo add_content.ldif):
+
+    ~$ ldappasswd -H ldap:/// -x -D cn=admin,dc=lab,dc=local -W -S uid=john,ou=People,dc=lab,dc=local
+
+6. Adicionar mais usuários.
+    
+    a) Editar arquivo
+
+    ~$ sudo nano novo_usuario.ldif
+
+    (Edite o arquivo conforme o modelo "Popular LDAP" no Anexo6.1).
+
+    b) Adicionar novo usuário:
+
+    ~$ sudo nano novo_usuario.ldif
+
+    ldapadd -x -D "cn=admin,dc=lab,dc=local" -W -f novo_usuario.ldif
+
+
+Configuração Básica do LDAP CLIENTE
+
+1. Instalação dos Pacotes Necessários
+bash
+
+   ~$ sudo apt -y install libnss-ldapd libpam-ldap ldap-utils nscd
+
+2. Configuração Inicial do LDAP
+
+Reconfigure a autenticação LDAP:
+bash
+
+   ~$ sudo dpkg-reconfigure ldap-auth-config
+
+3. Configuração dos Arquivos do Sistema
+a) Configurar /etc/nsswitch.conf
+bash
+
+   ~$ sudo nano /etc/nsswitch.conf
+
+(Altere as linhas conforme arquivo Anexo3.1)
+b) Ajustar /etc/pam.d/common-password
+bash
+
+   ~$ sudo nano /etc/pam.d/common-password
+
+Localize e remova use_authtok da linha:
+
+
+password [success=1 user_unknown=ignore default=die] pam_ldap.so use_authtok
+
+Deve ficar:
+
+
+password [success=1 user_unknown=ignore default=die] pam_ldap.so
+
+c) Configurar Criação Automática de Home Directory
+bash
+
+   ~$ sudo nano /etc/pam.d/common-session
+
+Adicione no final do arquivo:
+
+
+session optional pam_mkhomedir.so skel=/etc/skel umask=077
+
+4. Reinicialização dos Serviços
+
+
+   ~$ sudo systemctl restart nscd nslcd
+   ~$ sudo systemctl enable nscd
+
+5. Procedimento Após Reconfiguração
+
+Sempre que executar sudo dpkg-reconfigure ldap-auth-config, reinicie os serviços:
+bash
+
+   ~$ sudo systemctl restart nscd nslcd
+
+
+
+
+
+

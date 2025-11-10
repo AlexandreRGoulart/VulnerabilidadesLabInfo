@@ -1,0 +1,42 @@
+Desativação de Serviços do Sistema - Instruções Passo a Passo
+
+Parar, desativar e mascarar serviços desnecessários para segurança e performance.
+
+Passos para Executar
+1. Parar os Serviços Imediatamente
+
+   ~$ sudo systemctl stop cups cups-browsed cups.socket cups.path avahi-daemon avahi-daemon.socket smbd nmbd nfs-kernel-server rpcbind
+
+2. Desativar Inicialização Automática
+bash
+
+   ~$ sudo systemctl disable cups cups-browsed cups.socket cups.path avahi-daemon avahi-daemon.socket smbd nmbd nfs-kernel-server rpcbind
+
+3. Mascarar Serviços (Impedir Ativação Acidental)
+bash
+
+   ~$ sudo systemctl mask cups cups-browsed cups.socket cups.path avahi-daemon avahi-daemon.socket smbd nmbd nfs-kernel-server rpcbind
+
+4. Confirmar Execução
+bash
+
+   ~$ echo "Serviços + sockets + paths desativados e mascarados!"
+
+Versão em Linha Única (Alternativa)
+bash
+
+   ~$ sudo systemctl stop cups cups-browsed cups.socket cups.path avahi-daemon avahi-daemon.socket smbd nmbd nfs-kernel-server rpcbind && sudo systemctl disable cups cups-browsed cups.socket cups.path avahi-daemon avahi-daemon.socket smbd nmbd nfs-kernel-server rpcbind && sudo systemctl mask cups cups-browsed cups.socket cups.path avahi-daemon avahi-daemon.socket smbd nmbd nfs-kernel-server rpcbind && echo "Serviços + sockets + paths desativados e mascarados!"
+
+Serviços que Serão Afetados
+
+Serviço		Descrição
+cups-browsedSistema de impressão
+cups-browsed	Descoberta de impressoras
+cups.socket	Socket do CUPS
+cups.path	Path do CUPS
+avahi-daemon	Serviço de descoberta ZeroConf
+avahi-daemon.socket	Socket do Avahi
+smbd	Compartilhamento SMB (Samba)
+nmbd	NetBIOS name service
+nfs-kernel-server	Servidor NFS
+rpcbind	Serviço RPC

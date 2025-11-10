@@ -1,0 +1,28 @@
+Gerenciamento de Usuários, Grupos e Privilégios
+
+1. Criação de Usuário
+
+
+   ~$ sudo adduser nomeusuario
+
+(Siga as instruções interativas para definir senha e informações do usuário)
+2. Gerenciamento de Grupos
+a) Criar Novo Grupo
+
+   ~$ sudo groupadd sistemasinfo
+
+b) Adicionar Usuário ao Grupo
+
+   ~$ sudo usermod -aG sistemasinfo aluno
+
+3. Configuração de Privilégios Sudo
+a) Editar Arquivo sudoers
+
+   ~$ sudo visudo /etc/sudoers
+
+b) Adicionar Regra de Privilégios
+
+No final do arquivo, adicione:
+text
+
+%sistemasinfo ALL=(root) NOPASSWD: /usr/bin/apt update, /usr/bin/apt upgrade, /sbin/reboot

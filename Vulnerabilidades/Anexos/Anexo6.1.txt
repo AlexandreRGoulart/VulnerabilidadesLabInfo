@@ -1,0 +1,14 @@
+
+dn: uid=maria,ou=People,dc=lab,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: maria
+sn: Silva
+givenName: Maria
+cn: Maria Silva
+uidNumber: 10001
+gidNumber: 5000
+loginShell: /bin/bash
+homeDirectory: /home/maria
+userPassword: {SSHA}hashed_password
