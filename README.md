@@ -17,7 +17,7 @@ RESULTADOS\
 
 	1.1 Identificação de Vulnerabilidades\
 	
-Ao analisar o incidente ocorrido no laboratório foi possível identificar diversas vulnerabilidades que facilitam o acesso não autorizado via SSH. Entre as vulnerabilidades destacam-se uso de senhas fracas ou previsíveis pelos usuários, a ausência de autenticação de dois fatores e a permissibilidade do ambiente de rede que permite a comunicação aberta entre as máquinas e os servidores. Mesmo que o SSH seja um protocolo reconhecido pela sua segurança ele pode se tornar um vetor de ataque significativo quando suas configurações são inadequadas, como no caso do login remoto do root estar habilitado e não haver restrições de IP para acesso externos
+Ao analisar o incidente ocorrido no laboratório foi possível identificar diversas vulnerabilidades que facilitam o acesso não autorizado via SSH. Entre as vulnerabilidades destacam-se uso de senhas fracas ou previsíveis pelos usuários, a ausência de autenticação de dois fatores e a permissibilidade do ambiente de rede que permite a comunicação aberta entre as máquinas e os servidores. Mesmo que o SSH seja um protocolo reconhecido pela sua segurança ele pode se tornar um vetor de ataque significativo quando suas configurações são inadequadas, como no caso do login remoto do root estar habilitado e não haver restrições de IP para acesso externos.
 
   1.2 Análise dos Vetores de Ataque\
   
