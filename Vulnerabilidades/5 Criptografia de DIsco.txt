@@ -1,0 +1,72 @@
+Instalação do Linux Mint com LVM e Criptografia LUKS
+
+Configuração Avançada Durante a Instalação
+
+Passo a Passo da Instalação
+
+    Inicie a o Linux Mint usando a mídia de instalação.
+
+        Siga os passos iniciais até chegar no tipo de instalação
+
+    Selecionar tipo de instalação
+
+        Na tela "Tipo de instalação", NÃO clique em "Instalar agora"
+
+        Em vez disso, selecione: "Funcionalidades avançadas" ou "Advanced features"
+
+    Configurar opções avançadas
+
+        MARQUE a opção: "Utilize o LVM com a nova instalação do Linux Mint"
+
+        MARQUE a opção: "Encriptar a nova instalação do Linux Mint para maior segurança"
+
+    Confirmar e prosseguir
+
+        Clique em "OK" ou "Continuar"
+
+        Agora sim, prossiga com "Instalar agora"
+
+Próximos Passos Após Selecionar as Opções
+Configuração da Criptografia LUKS
+
+    Definir senha de criptografia
+
+        Será solicitada uma senha forte para descriptografar o disco na inicialização
+
+        Dica: Use uma senha complexa, mas que você não esquecerá
+
+    Configuração do LVM
+
+        O instalador automaticamente configurará:
+
+            Volume físico criptografado
+
+            Grupo de volumes LVM
+
+            Volumes lógicos para sistema de arquivos
+
+Benefícios Desta Configuração
+LVM (Logical Volume Manager)
+
+     Redimensionamento dinâmico de partições
+
+     Snapshots do sistema
+
+     Gerenciamento flexível do espaço em disco
+
+Criptografia LUKS
+
+    Proteção de dados em caso de perda/roubo do equipamento
+
+    Segurança contra acesso físico não autorizado
+
+    Desempenho com hardware moderno
+
+Importante Saber
+Ao Inicializar o Sistema
+
+    Sempre será solicitada a senha LUKS antes do boot
+
+    Sem a senha correta, o sistema não inicializa
+
+    A senha do LUKS é diferente da senha do usuário
